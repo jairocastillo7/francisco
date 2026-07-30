@@ -80,33 +80,27 @@ const memories = [
 
 
 
-window.onload=()=>{
+window.onload = () => {
+    // Oculta el cargador cuando la página está lista
+    const loader = document.querySelector(".loader");
+    if (loader) {
+        loader.classList.add("hide");
+    }
+};
 
-document.querySelector(".loader").classList.add("hide");
+// Selección de elementos del DOM
+const music = document.querySelector("#music");
+const play = document.querySelector("#playMusic");
 
-}
-
-
-const music=document.querySelector("#music");
-
-const play=document.querySelector("#playMusic");
-
-play.addEventListener("click",()=>{
-
-if(music.paused){
-
-music.play();
-
-play.innerHTML="🔇";
-
-}else{
-
-music.pause();
-
-play.innerHTML="🎵";
-
-}
-
+// Evento para controlar la reproducción
+play.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        play.innerHTML = "⏸️"; // Cambiado a pausa para mejor experiencia visual
+    } else {
+        music.pause();
+        play.innerHTML = "🎵"; // Cambiado a nota musical cuando está detenido
+    }
 });
 
 
