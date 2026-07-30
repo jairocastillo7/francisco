@@ -1,33 +1,881 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
+    <!-- =======================================================
+        BABY SHOWER ILIARI ITZEL
+        Desarrollado por Francisco Pozo
+        Versión 1.0
+    ======================================================== -->
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Hola Mundo Bacán!</title>
-    <!-- Enlace a los estilos CSS -->
-    <link rel="stylesheet" href="style.css">
-    <!-- Fuente de Google Fonts para un toque moderno -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Baby Shower | Iliari Itzel
+    </title>
+
+    <meta name="description"
+        content="Invitación oficial al Baby Shower de Iliari Itzel">
+
+    <meta name="author"
+        content="Francisco Pozo">
+
+    <meta name="theme-color"
+        content="#F8D8E9">
+
+    <!-- Open Graph -->
+
+    <meta property="og:title"
+        content="Baby Shower Iliari Itzel">
+
+    <meta property="og:description"
+        content="Te esperamos para celebrar juntos la llegada de Iliari Itzel">
+
+    <meta property="og:image"
+        content="assets/img/cover.jpg">
+
+    <meta property="og:type"
+        content="website">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- AOS -->
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- Lightbox -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+        href="style.css">
+
 </head>
+
 <body>
 
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
+<!-- ==========================================================
+PRELOADER
+=========================================================== -->
+
+<div id="loader">
+
+    <div class="loader-content">
+
+        <img
+            src="assets/img/logo.png"
+            alt="Baby Shower">
+
+        <h2>
+
+            Baby Shower
+
+        </h2>
+
+        <p>
+
+            Cargando una hermosa sorpresa...
+
+        </p>
+
     </div>
 
-    <main class="card">
-        <span class="badge">🚀 Bienvenido</span>
-        <h1 class="title">¡Hola, Mundo!</h1>
-        <p class="subtitle">Desarrollado con estilo, listo para romperla.</p>
-        
-        <div class="interactive-section">
-            <button id="saludoBtn" class="btn">¡Haz clic aquí!</button>
-            <p id="mensajeExtra" class="hidden-message"></p>
-        </div>
-    </main>
+</div>
 
-    <!-- Enlace al script de JavaScript -->
-    <script src="script.js"></script>
+<!-- ==========================================================
+MÚSICA
+=========================================================== -->
+
+<audio
+    id="music"
+    loop>
+
+    <source
+        src="assets/audio/music.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<button
+    id="music-button">
+
+    <i class="fa-solid fa-music"></i>
+
+</button>
+
+<!-- ==========================================================
+MENÚ
+=========================================================== -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+
+    Iliari Itzel
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="#inicio">
+
+Inicio
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#contador">
+
+Cuenta regresiva
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#evento">
+
+Evento
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#galeria">
+
+Galería
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#recuerdos">
+
+Recuerdos
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#confirmacion">
+
+Confirmación
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- ==========================================================
+HERO
+=========================================================== -->
+
+<section
+    id="inicio"
+    class="hero">
+
+<div class="overlay"></div>
+
+<div
+    class="hero-content"
+    data-aos="fade-up">
+
+<h3>
+
+✨ Bienvenidos ✨
+
+</h3>
+
+<h1>
+
+Baby Shower
+
+</h1>
+
+<h2>
+
+Iliari Itzel
+
+</h2>
+
+<p>
+
+Cada pequeña patadita nos recuerda que el
+mejor capítulo de nuestra vida está por comenzar.
+
+</p>
+
+<a
+class="btn"
+
+href="#contador">
+
+Abrir Invitación
+
+</a>
+
+</div>
+
+<div class="scroll-down">
+
+<i class="fa-solid fa-angle-down"></i>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+AQUÍ CONTINUARÁ
+
+CONTADOR
+
+=========================================================== -->
+<!-- ==========================================================
+CONTADOR REGRESIVO
+=========================================================== -->
+
+<section id="contador" class="countdown-section">
+
+    <div class="container">
+
+        <span class="section-subtitle" data-aos="fade-up">
+            ⏳ Falta muy poco
+        </span>
+
+        <h2 data-aos="fade-up" data-aos-delay="100">
+            Cuenta Regresiva
+        </h2>
+
+        <p class="section-description"
+            data-aos="fade-up"
+            data-aos-delay="200">
+
+            Estamos contando los días para celebrar juntos
+            la llegada de nuestra pequeña Iliari Itzel.
+
+        </p>
+
+        <div class="countdown" data-aos="zoom-in">
+
+            <div class="time-box">
+
+                <span id="days">00</span>
+
+                <small>Días</small>
+
+            </div>
+
+            <div class="time-box">
+
+                <span id="hours">00</span>
+
+                <small>Horas</small>
+
+            </div>
+
+            <div class="time-box">
+
+                <span id="minutes">00</span>
+
+                <small>Minutos</small>
+
+            </div>
+
+            <div class="time-box">
+
+                <span id="seconds">00</span>
+
+                <small>Segundos</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+MENSAJE
+=========================================================== -->
+
+<section id="historia" class="story">
+
+    <div class="container">
+
+        <div class="story-content">
+
+            <span class="section-subtitle"
+                  data-aos="fade-up">
+
+                Con mucho amor
+
+            </span>
+
+            <h2 data-aos="fade-up">
+
+                Una nueva aventura comienza
+
+            </h2>
+
+            <p data-aos="fade-up">
+
+                Hay momentos que cambian la vida para siempre.
+
+                Uno de ellos es esperar la llegada de un bebé.
+
+            </p>
+
+            <p data-aos="fade-up">
+
+                Nuestra familia está creciendo y queremos
+                compartir contigo este día tan especial.
+
+            </p>
+
+            <p data-aos="fade-up">
+
+                Tu presencia hará que este Baby Shower sea aún
+                más inolvidable.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+INFORMACIÓN DEL EVENTO
+=========================================================== -->
+
+<section id="evento" class="event">
+
+    <div class="container">
+
+        <span class="section-subtitle"
+              data-aos="fade-up">
+
+            Reserva la fecha
+
+        </span>
+
+        <h2 data-aos="fade-up">
+
+            Información del Evento
+
+        </h2>
+
+        <div class="event-grid">
+
+            <!-- Fecha -->
+
+            <div class="event-card"
+                 data-aos="fade-up">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <h3>
+
+                    Fecha
+
+                </h3>
+
+                <p>
+
+                    Sábado
+
+                </p>
+
+                <strong>
+
+                    26 de septiembre de 2026
+
+                </strong>
+
+            </div>
+
+            <!-- Hora -->
+
+            <div class="event-card"
+                 data-aos="fade-up"
+                 data-aos-delay="150">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h3>
+
+                    Hora
+
+                </h3>
+
+                <strong>
+
+                    11:00 a. m.
+
+                </strong>
+
+            </div>
+
+            <!-- Lugar -->
+
+            <div class="event-card"
+                 data-aos="fade-up"
+                 data-aos-delay="300">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <h3>
+
+                    Lugar
+
+                </h3>
+
+                <p>
+
+                    ¡Te esperamos para celebrar juntos!
+
+                </p>
+
+                <a
+                    class="btn-map"
+                    target="_blank"
+                    href="https://maps.app.goo.gl/DetmZSApPdKST4NYA">
+
+                    <i class="fa-solid fa-map-location-dot"></i>
+
+                    Cómo llegar
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+SEPARADOR DECORATIVO
+=========================================================== -->
+
+<section class="separator">
+
+    <div class="separator-content"
+         data-aos="zoom-in">
+
+        <i class="fa-solid fa-heart"></i>
+
+        <h2>
+
+            Cada bebé llega para recordarnos que la vida
+            siempre encuentra una nueva forma de florecer.
+
+        </h2>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+SIGUIENTE PARTE
+
+GALERÍA
+=========================================================== -->
+
+<!-- ==========================================================
+GALERÍA DEL EMBARAZO
+=========================================================== -->
+
+<section id="galeria" class="gallery-section">
+
+    <div class="container">
+
+        <span class="section-subtitle" data-aos="fade-up">
+            Nuestros recuerdos
+        </span>
+
+        <h2 data-aos="fade-up">
+            Esperándote con mucho amor
+        </h2>
+
+        <p class="section-description"
+           data-aos="fade-up">
+
+            Cada fotografía representa un instante lleno
+            de ilusión mientras esperamos la llegada
+            de nuestra pequeña Iliari Itzel.
+
+        </p>
+
+        <div class="gallery-grid">
+
+            <a href="assets/img/gallery/01.jpg"
+               data-lightbox="embarazo">
+
+                <img src="assets/img/gallery/thumb01.jpg"
+                     alt="Foto 1">
+
+            </a>
+
+            <a href="assets/img/gallery/02.jpg"
+               data-lightbox="embarazo">
+
+                <img src="assets/img/gallery/thumb02.jpg"
+                     alt="Foto 2">
+
+            </a>
+
+            <a href="assets/img/gallery/03.jpg"
+               data-lightbox="embarazo">
+
+                <img src="assets/img/gallery/thumb03.jpg"
+                     alt="Foto 3">
+
+            </a>
+
+            <a href="assets/img/gallery/04.jpg"
+               data-lightbox="embarazo">
+
+                <img src="assets/img/gallery/thumb04.jpg"
+                     alt="Foto 4">
+
+            </a>
+
+            <a href="assets/img/gallery/05.jpg"
+               data-lightbox="embarazo">
+
+                <img src="assets/img/gallery/thumb05.jpg"
+                     alt="Foto 5">
+
+            </a>
+
+            <a href="assets/img/gallery/06.jpg"
+               data-lightbox="embarazo">
+
+                <img src="assets/img/gallery/thumb06.jpg"
+                     alt="Foto 6">
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+MENSAJE ESPECIAL
+=========================================================== -->
+
+<section class="parents">
+
+    <div class="container">
+
+        <div class="parents-box"
+             data-aos="fade-up">
+
+            <h2>
+
+                Con todo nuestro amor...
+
+            </h2>
+
+            <p>
+
+                Estamos felices de compartir contigo
+                uno de los momentos más importantes
+                de nuestras vidas.
+
+            </p>
+
+            <p>
+
+                Gracias por acompañarnos y formar parte
+                de esta hermosa historia.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================================
+MESA DE REGALOS
+=========================================================== -->
+
+<section id="regalos"
+         class="gift-section">
+
+<div class="container">
+
+<span class="section-subtitle">
+
+Tu presencia es lo más importante
+
+</span>
+
+<h2>
+
+Mesa de Regalos
+
+</h2>
+
+<p>
+
+Si deseas tener un detalle para Iliari Itzel,
+puedes hacerlo mediante nuestra mesa de regalos.
+
+</p>
+
+<a
+href="#"
+
+class="gift-button">
+
+Ver Mesa de Regalos
+
+</a>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+RECUERDOS
+=========================================================== -->
+
+<section
+id="recuerdos"
+
+class="memories">
+
+<div class="container">
+
+<span class="section-subtitle">
+
+Después del Baby Shower
+
+</span>
+
+<h2>
+
+Recuerdos del Evento
+
+</h2>
+
+<p>
+
+Cuando termine este hermoso día,
+volveremos a encontrarnos aquí.
+
+Publicaremos todas las fotografías
+para que puedas descargarlas.
+
+</p>
+
+<div class="memory-gallery">
+
+<div class="coming">
+
+<i class="fa-solid fa-camera-retro"></i>
+
+<h3>
+
+Muy pronto...
+
+</h3>
+
+<p>
+
+Aquí aparecerán
+los mejores recuerdos.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+CONFIRMACIÓN
+=========================================================== -->
+
+<section
+id="confirmacion"
+
+class="confirmation">
+
+<div class="container">
+
+<span class="section-subtitle">
+
+Confirma tu asistencia
+
+</span>
+
+<h2>
+
+¡Nos encantará verte!
+
+</h2>
+
+<p>
+
+Haz clic en el botón
+y confirma tu asistencia
+por WhatsApp.
+
+</p>
+
+<a
+
+class="whatsapp-button"
+
+target="_blank"
+
+href="https://wa.me/593999999999?text=Hola,%20confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Iliari%20Itzel">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+Confirmar asistencia
+
+</a>
+
+</div>
+
+</section>
+
+<!-- ==========================================================
+FOOTER
+=========================================================== -->
+
+<footer>
+
+<div class="container">
+
+<h2>
+
+Gracias por acompañarnos
+
+</h2>
+
+<p>
+
+Con mucho cariño,
+
+los papitos de
+
+<strong>Iliari Itzel</strong>
+
+</p>
+
+<div class="social">
+
+<a href="#">
+
+<i class="fab fa-facebook-f"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-tiktok"></i>
+
+</a>
+
+</div>
+
+<p class="copyright">
+
+© 2026 Baby Shower Iliari Itzel
+
+</p>
+
+</div>
+
+</footer>
+
+<!-- ==========================================================
+JAVASCRIPT
+=========================================================== -->
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:1000,
+
+once:true
+
+});
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/js/lightbox.min.js"></script>
+
+<script src="script.js"></script>
+
 </body>
+
 </html>
