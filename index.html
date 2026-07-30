@@ -120,9 +120,12 @@ MÚSICA
 </audio>
 
 <button
-    id="music-button">
+    id="music-button"
+    type="button"
+    aria-label="Reproducir música"
+    title="Reproducir música">
 
-    <i class="fa-solid fa-music"></i>
+    <i class="fa-solid fa-music" aria-hidden="true"></i>
 
 </button>
 
@@ -483,6 +486,7 @@ INFORMACIÓN DEL EVENTO
                 <a
                     class="btn-map"
                     target="_blank"
+                    rel="noopener noreferrer"
                     href="https://maps.app.goo.gl/DetmZSApPdKST4NYA">
 
                     <i class="fa-solid fa-map-location-dot"></i>
@@ -784,6 +788,8 @@ class="whatsapp-button"
 
 target="_blank"
 
+rel="noopener noreferrer"
+
 href="https://wa.me/593999999999?text=Hola,%20confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Iliari%20Itzel">
 
 <i class="fa-brands fa-whatsapp"></i>
@@ -859,143 +865,105 @@ JAVASCRIPT
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
 <script>
-
-AOS.init({
-
-duration:1000,
-
-once:true
-
-});
-
-</script>
-
- <!--<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/js/lightbox.min.js"></script>-->
-
-<script >
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Baby Shower Iliari Itzel");
 
-    // ==========================================
-    // 1. MANEJO DEL REPRODUCTOR DE MÚSICA
-    // ==========================================
-    const music = document.querySelector("#music");
-    const play = document.querySelector("#playMusic");
+    // Inicializar animaciones AOS.
+    if (typeof AOS !== "undefined") {
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    }
 
-    // Validación crítica para evitar el error "Cannot read properties of null"
-    if (music && play) {
-        play.addEventListener("click", () => {
-            if (music.paused) {
-                music.play().catch(error => {
-                    console.error("El navegador bloqueó la reproducción automática:", error);
-                });
-                play.innerHTML = "⏸️";
-            } else {
-                music.pause();
-                play.innerHTML = "🎵";
+    // Reproductor de música.
+    const music = document.getElementById("music");
+    const musicButton = document.getElementById("music-button");
+    const musicIcon = musicButton?.querySelector("i");
+
+    if (music && musicButton && musicIcon) {
+        musicButton.addEventListener("click", async () => {
+            try {
+                if (music.paused) {
+                    await music.play();
+                    musicIcon.className = "fa-solid fa-pause";
+                    musicButton.setAttribute("aria-label", "Pausar música");
+                    musicButton.setAttribute("title", "Pausar música");
+                } else {
+                    music.pause();
+                    musicIcon.className = "fa-solid fa-music";
+                    musicButton.setAttribute("aria-label", "Reproducir música");
+                    musicButton.setAttribute("title", "Reproducir música");
+                }
+            } catch (error) {
+                console.error("No se pudo reproducir la música:", error);
             }
         });
-    } else {
-        console.warn("No se encontró el elemento #music o #playMusic en el HTML.");
-    }
 
-    // ==========================================
-    // 2. BOTÓN DE CONFIRMACIÓN DE WHATSAPP
-    // ==========================================
-    const whatsappButton = document.querySelector("#confirmar");
-    if (whatsappButton) {
-        whatsappButton.addEventListener("click", () => {
-            window.open(
-                "https://wa.me/593995401162?text=Hola,%20confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Iliari%20Itzel",
-                "_blank"
-            );
+        music.addEventListener("ended", () => {
+            musicIcon.className = "fa-solid fa-music";
+            musicButton.setAttribute("aria-label", "Reproducir música");
+            musicButton.setAttribute("title", "Reproducir música");
         });
     }
 
-    // ==========================================
-    // 3. ANIMACIONES GSAP (Ejecutar al cargar el DOM)
-    // ==========================================
-    if (typeof gsap !== "undefined") {
-        gsap.from(".hero h1", {
-            opacity: 0,
-            y: 80,
-            duration: 1.5
-        });
+    // Contador regresivo. Se especifica UTC-05:00 para Ecuador.
+    const eventDate = new Date("2026-09-26T11:00:00-05:00").getTime();
+    const countdown = document.querySelector(".countdown");
+    let countdownInterval;
 
-        gsap.from(".hero p", {
-            opacity: 0,
-            y: 40,
-            delay: 0.4,
-            duration: 1.2
+    const updateCountdown = () => {
+        const distance = eventDate - Date.now();
+
+        if (distance <= 0) {
+            if (countdown) {
+                countdown.innerHTML = "<h3>¡Llegó el gran día! ❤️</h3>";
+            }
+
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            return;
+        }
+
+        const days = Math.floor(distance / 86_400_000);
+        const hours = Math.floor((distance % 86_400_000) / 3_600_000);
+        const minutes = Math.floor((distance % 3_600_000) / 60_000);
+        const seconds = Math.floor((distance % 60_000) / 1_000);
+
+        const values = {
+            days,
+            hours,
+            minutes,
+            seconds
+        };
+
+        Object.entries(values).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = String(value).padStart(2, "0");
+            }
         });
-    } else {
-        console.warn("GSAP no está cargado. Asegúrate de incluir su script en el HTML.");
-    }
+    };
+
+    updateCountdown();
+    countdownInterval = window.setInterval(updateCountdown, 1000);
 });
 
-// ==========================================
-// 4. MANEJO DEL CONTADOR DE TIEMPO (COUNTDOWN)
-// ==========================================
-const eventDate = new Date("2026-09-26T11:00:00").getTime();
+// Ocultar el preloader cuando todos los recursos hayan terminado de cargar.
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
 
-function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = eventDate - now;
-
-    const countdownContainer = document.querySelector("#countdown");
-
-    if (distance <= 0) {
-        if (countdownContainer) {
-            countdownContainer.innerHTML = "<h2>Gracias por acompañarnos ❤️</h2>";
-        }
-        return;
-    }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    // Validaciones para que no falle si el contador no está en la página actual
-    const dEl = document.querySelector("#days");
-    const hEl = document.querySelector("#hours");
-    const mEl = document.querySelector("#minutes");
-    const sEl = document.querySelector("#seconds");
-
-    if (dEl) dEl.textContent = days;
-    if (hEl) hEl.textContent = hours;
-    if (mEl) mEl.textContent = minutes;
-    if (sEl) sEl.textContent = seconds;
-}
-
-// Ejecutar inmediatamente y luego cada segundo
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// ==========================================
-// 5. RUTAS DE IMÁGENES EN FORMATO .WEBP
-// ==========================================
-const gallery = [
-    "assets/img/gallery/1.webp",
-    "assets/img/gallery/2.webp",
-    "assets/img/gallery/3.webp"
-];
-
-const memories = [
-    "assets/img/gallery/1.webp",
-    "assets/img/gallery/2.webp"
-];
-
-// ==========================================
-// 6. CONTROLADOR DE CARGA (LOADER)
-// ==========================================
-window.onload = () => {
-    const loader = document.querySelector(".loader");
     if (loader) {
         loader.classList.add("hide");
+
+        // Se elimina después de la transición definida en el CSS.
+        window.setTimeout(() => {
+            loader.remove();
+        }, 600);
     }
-};
-    
+});
 </script>
 
 </body>
