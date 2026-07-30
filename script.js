@@ -1,31 +1,136 @@
-// Esperamos a que cargue el DOM
-document.addEventListener('DOMContentLoaded', () => {
-    const boton = document.getElementById('saludoBtn');
-    const mensaje = document.getElementById('mensajeExtra');
 
-    // Lista de frases dinámicas al hacer clic
-    const frases = [
-        "¡Excelente elección! La programación es poder. ⚡",
-        "¡Estás creando algo genial hoy! 💻",
-        "¡Hola de nuevo, código limpio y eficiente! ✨",
-        "¡A romperla en este proyecto! 🚀"
-    ];
 
-    let contadorClicks = 0;
 
-    boton.addEventListener('click', () => {
-        // Selecciona una frase de forma cíclica
-        const fraseActual = frases[contadorClicks % frases.length];
-        
-        mensaje.textContent = fraseActual;
-        mensaje.classList.add('show');
 
-        // Efecto visual sutil en el botón
-        boton.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            boton.style.transform = 'scale(1)';
-        }, 150);
 
-        contadorClicks++;
-    });
+document.addEventListener("DOMContentLoaded", () => {
+
+    console.log("Baby Shower Iliari Itzel");
+
 });
+
+
+const eventDate = new Date("2026-09-26T11:00:00").getTime();
+
+function updateCountdown(){
+
+    const now = new Date().getTime();
+
+    const distance = eventDate - now;
+
+    if(distance <= 0){
+
+        document.querySelector("#countdown").innerHTML =
+        "<h2>Gracias por acompañarnos ❤️</h2>";
+
+        return;
+
+    }
+
+    const days = Math.floor(distance / (1000*60*60*24));
+
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.querySelector("#days").textContent = days;
+    document.querySelector("#hours").textContent = hours;
+    document.querySelector("#minutes").textContent = minutes;
+    document.querySelector("#seconds").textContent = seconds;
+
+}
+
+setInterval(updateCountdown,1000);
+
+const whatsappButton = document.querySelector("#confirmar");
+
+if(whatsappButton){
+
+    whatsappButton.addEventListener("click",()=>{
+
+        window.open(
+
+"https://wa.me/593995401162?text=Hola,%20confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Iliari%20Itzel",
+
+"_blank"
+
+);
+
+    });
+
+}
+
+
+const gallery = [
+
+"assets/img/galeria/1.jpg",
+"assets/img/galeria/2.jpg",
+"assets/img/galeria/3.jpg"
+
+];
+
+const memories = [
+
+"assets/img/memories/1.jpg",
+"assets/img/memories/2.jpg"
+
+];
+
+
+
+window.onload=()=>{
+
+document.querySelector(".loader").classList.add("hide");
+
+}
+
+
+const music=document.querySelector("#music");
+
+const play=document.querySelector("#playMusic");
+
+play.addEventListener("click",()=>{
+
+if(music.paused){
+
+music.play();
+
+play.innerHTML="🔇";
+
+}else{
+
+music.pause();
+
+play.innerHTML="🎵";
+
+}
+
+});
+
+
+gsap.from(".hero h1",{
+
+opacity:0,
+
+y:80,
+
+duration:1.5
+
+});
+
+gsap.from(".hero p",{
+
+opacity:0,
+
+y:40,
+
+delay:.4,
+
+duration:1.2
+
+});
+
+
+
